@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Guía definitiva | LPN-UAFCE-FM-TB-001-2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f0f4f9; color: #1e2f3e; line-height: 1.5; padding: 20px; }
+        .container { max-width: 1400px; margin: 0 auto; background: white; border-radius: 32px; box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #0a2f44 0%, #0b4b6e 100%); color: white; padding: 1.8rem 2rem 1.5rem; }
+        .header h1 { font-size: 1.6rem; font-weight: 700; margin-bottom: 0.25rem; }
+        .licitacion-number { background: #f59e0b; color: #1e2f3e; font-family: monospace; font-weight: bold; padding: 0.2rem 1rem; border-radius: 40px; display: inline-block; margin: 0.5rem 0; }
+        .countdown-container { margin-top: 1rem; background: rgba(255,255,255,0.12); border-radius: 20px; padding: 0.8rem 1.2rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+        .countdown { display: flex; gap: 1rem; font-weight: 700; }
+        .countdown div { background: #00000030; padding: 0.3rem 0.7rem; border-radius: 16px; text-align: center; min-width: 65px; }
+        .countdown span { font-size: 1.5rem; font-weight: 800; }
+        .fechas-extra { margin-top: 0.8rem; font-size: 0.85rem; display: flex; flex-wrap: wrap; gap: 1.5rem; }
+        .nav-tabs { display: flex; flex-wrap: wrap; background: #eef2f5; border-bottom: 1px solid #ccd7e4; padding: 0 1rem; gap: 0.2rem; }
+        .nav-tab { background: transparent; border: none; padding: 0.8rem 1.2rem; font-weight: 600; cursor: pointer; transition: 0.2s; color: #2c4b66; border-bottom: 3px solid transparent; }
+        .nav-tab:hover { background: #e2eaf1; }
+        .nav-tab.active { border-bottom-color: #f59e0b; background: white; color: #0a2f44; }
+        .content { padding: 2rem; }
+        .section { display: none; animation: fade 0.25s ease; }
+        .section.active-section { display: block; }
+        @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        .card { background: white; border-radius: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); margin-bottom: 1.5rem; border: 1px solid #e2edf2; overflow: hidden; }
+        .card-header { background: #fafdff; padding: 1rem 1.5rem; font-weight: 700; font-size: 1.1rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer; border-bottom: 1px solid #e2edf2; }
+        .card-header span:last-child { font-size: 1.3rem; transition: transform 0.2s; }
+        .card-body { padding: 1.2rem 1.8rem; }
+        .card-body.collapsed { display: none; }
+        .checklist-item { display: flex; align-items: flex-start; gap: 0.8rem; margin-bottom: 0.6rem; padding: 0.3rem; border-radius: 12px; background: #fefdf9; }
+        .checklist-item input { margin-top: 0.2rem; width: 18px; height: 18px; cursor: pointer; }
+        .checklist-item label { flex: 1; font-weight: 500; cursor: pointer; }
+        .checked { text-decoration: line-through; opacity: 0.7; }
+        .btn-group { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 1rem 0; }
+        .btn { background: #f0f4f9; border: 1px solid #cbdde9; padding: 0.5rem 1rem; border-radius: 40px; font-weight: 500; cursor: pointer; transition: 0.2s; }
+        .btn-primary { background: #0b4b6e; color: white; border: none; }
+        .btn-primary:hover { background: #0a2f44; }
+        .highlight { background: #fff7e5; border-left: 4px solid #f59e0b; padding: 1rem; border-radius: 16px; margin: 1rem 0; }
+        .timeline { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; margin: 1.2rem 0; }
+        .timeline-node { background: #f1f6fa; padding: 0.7rem; border-radius: 20px; flex: 1; text-align: center; font-weight: 500; }
+        .comparativa-wrapper { overflow-x: auto; margin: 1rem 0; }
+        .comp-table { border-collapse: collapse; width: 100%; min-width: 600px; font-size: 0.85rem; }
+        .comp-table th, .comp-table td { border: 1px solid #cbdde9; padding: 8px 10px; vertical-align: middle; text-align: center; }
+        .comp-table th { background: #eef3fa; font-weight: 600; }
+        .comp-table .spec-cell { background: #f9fbfd; font-weight: 500; text-align: left; }
+        .comp-table input[type="text"] { width: 100px; padding: 4px; border-radius: 8px; border: 1px solid #cbdde9; }
+        .comp-table input[type="checkbox"] { width: 18px; height: 18px; }
+        .btn-icon { background: #eef2f5; border: none; padding: 0.2rem 0.6rem; border-radius: 30px; cursor: pointer; font-size: 0.7rem; margin: 0 2px; }
+        footer { background: #f8fafc; text-align: center; padding: 1rem; font-size: 0.7rem; color: #5e7e9c; border-top: 1px solid #e2edf2; }
+        @media (max-width: 700px) { .content { padding: 1rem; } .countdown div { min-width: 50px; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>📋 Licitación Pública Nacional</h1>
+        <div class="licitacion-number">LPN-UAFCE-FM-TB-001-2026</div>
+        <p>Suministro, instalación y capacitación: 4 equipos ultraportátiles de rayos X de tórax (CXR) con diagnóstico asistido por computadora (CAD) e inteligencia artificial (IA).</p>
+        <div class="countdown-container">
+            <div class="countdown-title">⏰ Cierre de propuestas:</div>
+            <div class="countdown" id="countdownTimer">
+                <div><span id="days">00</span><br>Días</div>
+                <div><span id="hours">00</span><br>Horas</div>
+                <div><span id="minutes">00</span><br>Min</div>
+                <div><span id="seconds">00</span><br>Seg</div>
+            </div>
+        </div>
+        <div class="fechas-extra">
+            <span>❓ Aclaraciones: <strong>15 de abril de 2026, 16:00 h</strong></span>
+            <span>🏭 Visita técnica: <strong>No aplica (no especificada)</strong></span>
+        </div>
+    </div>
+
+    <div class="nav-tabs" id="tabsContainer">
+        <button class="nav-tab active" data-tab="general">📌 Panorama</button>
+        <button class="nav-tab" data-tab="fechas">📅 Fechas clave</button>
+        <button class="nav-tab" data-tab="documentacion">📂 Documentación</button>
+        <button class="nav-tab" data-tab="comparativa">⚙️ Comparativa equipos</button>
+        <button class="nav-tab" data-tab="garantias">💰 Garantías y pagos</button>
+        <button class="nav-tab" data-tab="calculadora">🧮 Calculadora</button>
+        <button class="nav-tab" data-tab="checklistOferente">✅ Checklist del Oferente</button>
+    </div>
+
+    <div class="content">
+        <!-- PANORAMA GENERAL -->
+        <div id="general" class="section active-section">
+            <div class="card"><div class="card-header" data-toggle="gen1">🎯 Objeto y contexto <span>▼</span></div><div id="gen1" class="card-body">
+                <p>Adquisición de 4 equipos de rayos X ultraportátiles de tórax con sistema CAD/IA para tamizaje de tuberculosis en centros penitenciarios de Honduras. Alineado con OMS 2025, Fondo Mundial (Subvención HND-C-CHF-4708).</p>
+                <p><strong>Entidad convocante:</strong> Secretaría de Salud (SESAL) - Unidad Administradora de Fondos de Cooperación Externa (UAFCE).</p>
+                <p><strong>Criterio de adjudicación:</strong> Precio más bajo entre oferentes que cumplan 100% requisitos legales y técnicos (evaluación Cumple/No cumple).</p>
+            </div></div>
+            <div class="card"><div class="card-header" data-toggle="gen2">📍 Lugar de entrega <span>▼</span></div><div id="gen2" class="card-body">
+                <p>PAETI, Componente Tuberculosis, edificio Guacerique, Tegucigalpa M.D.C., Honduras. Verificación conjunta: Componente TB, Bienes Nacionales, UAFCE, UTGP SESAL y Global Communities.</p>
+            </div></div>
+        </div>
+
+        <!-- FECHAS CLAVE -->
+        <div id="fechas" class="section">
+            <div class="card"><div class="card-header" data-toggle="fechas1">⏳ Hitos del proceso <span>▼</span></div><div id="fechas1" class="card-body">
+                <div class="timeline">
+                    <div class="timeline-node">📢 Lanzamiento: 27-mar-2026</div>
+                    <div class="timeline-node">❓ Fin preguntas: 15-abr-2026, 16:00 h</div>
+                    <div class="timeline-node">📬 Cierre propuestas: 27-abr-2026, 10:00 a.m.</div>
+                    <div class="timeline-node">📝 Adjudicación estimada: dentro 90 días</div>
+                </div>
+                <ul><li>Validez oferta: 90 días calendario</li><li>Entrega equipos: 12 semanas desde firma contrato</li><li>Instalación: 2 semanas post entrega</li><li>Capacitación: 1 semana presencial</li></ul>
+            </div></div>
+        </div>
+
+        <!-- DOCUMENTACIÓN con checklists separados -->
+        <div id="documentacion" class="section">
+            <div class="card"><div class="card-header" data-toggle="docLegal">📋 Checklist Legal (Sobre A) <span>▼</span></div><div id="docLegal" class="card-body"><div id="checklistLegal"></div></div></div>
+            <div class="card"><div class="card-header" data-toggle="docTec">🔧 Checklist Técnico (Sobre B) <span>▼</span></div><div id="docTec" class="card-body"><div id="checklistTecnico"></div></div></div>
+            <div class="card"><div class="card-header" data-toggle="docEco">💰 Checklist Económico (Sobre C) <span>▼</span></div><div id="docEco" class="card-body"><div id="checklistEconomico"></div></div></div>
+            <div class="btn-group"><button id="resetAllChecklists" class="btn">🔄 Reiniciar checklists</button><button id="exportChecklistsBtn" class="btn btn-primary">📎 Exportar checklists (txt)</button></div>
+        </div>
+
+        <!-- TABLA COMPARATIVA DE EQUIPOS (genérica, con todas las especificaciones) -->
+        <div id="comparativa" class="section">
+            <div class="card"><div class="card-header" data-toggle="compTab">📊 Comparativa interactiva de equipos/servicios/materiales <span>▼</span></div><div id="compTab" class="card-body">
+                <div class="btn-group"><button id="addColumnBtn" class="btn">➕ Añadir equipo (columna)</button><button id="addRowBtn" class="btn">➕ Añadir especificación (fila)</button><button id="resetCompTableBtn" class="btn">🔄 Restablecer tabla</button></div>
+                <div class="comparativa-wrapper"><table id="comparisonTable" class="comp-table"><thead><tr><th>Especificación</th></tr></thead><tbody></tbody></table></div>
+                <div class="highlight">💡 Cada celda tiene checkbox (cumple) y campo de texto para valor. La fila "Cumplimiento" cuenta los checkboxes marcados por columna.</div>
+            </div></div>
+        </div>
+
+        <!-- GARANTÍAS Y PAGOS -->
+        <div id="garantias" class="section">
+            <div class="card"><div class="card-header" data-toggle="gar1">💳 Garantías exigidas <span>▼</span></div><div id="gar1" class="card-body">
+                <table class="comp-table" style="width:100%"><thead><tr><th>Garantía</th><th>%</th><th>Vigencia</th></tr></thead><tbody>
+                    <tr><td>Mantenimiento de oferta</td><td>2% del total</td><td>150 días calendario</td></tr>
+                    <tr><td>Cumplimiento de contrato</td><td>15% del contrato</td><td>Ejecución + 3 meses</td></tr>
+                    <tr><td>Calidad</td><td>5% del contrato</td><td>Mínimo 2 años desde recepción definitiva</td></tr>
+                    <tr><td>Fábrica</td><td>—</td><td>Mínimo 3 años (incluye software)</td></tr>
+                </tbody></table>
+            </div></div>
+            <div class="card"><div class="card-header" data-toggle="gar2">💵 Pagos y multas <span>▼</span></div><div id="gar2" class="card-body">
+                <p><strong>Pagos:</strong> 50% contra entrega verificada + acta parcial; 50% contra instalación, capacitación y acta definitiva.</p>
+                <p><strong>Multa por mora:</strong> 0.36% diario del monto total del contrato por cada día de retraso imputable al proveedor.</p>
+            </div></div>
+        </div>
+
+        <!-- CALCULADORA -->
+        <div id="calculadora" class="section">
+            <div class="card"><div class="card-header" data-toggle="calc1">🧮 Garantía mantenimiento oferta (2%) <span>▼</span></div><div id="calc1" class="card-body">
+                <label>Presupuesto total ofertado (Lempiras, sin ISV):</label>
+                <input type="number" id="budgetInput" placeholder="Ej: 5,000,000" style="width:100%; padding:0.6rem; margin:0.5rem 0; border-radius:16px;">
+                <button id="calculateBtn" class="btn btn-primary">Calcular garantía</button>
+                <div id="garantiaResult" class="highlight" style="margin-top:1rem;"></div>
+            </div></div>
+        </div>
+
+        <!-- NUEVA: CHECKLIST DEL OFERENTE (tareas para ganar) -->
+        <div id="checklistOferente" class="section">
+            <div class="card"><div class="card-header" data-toggle="checkOfer">✅ Lista de tareas para ganar la licitación <span>▼</span></div><div id="checkOfer" class="card-body">
+                <div id="checklistOferenteContainer"></div>
+                <div class="btn-group">
+                    <button id="addTaskBtn" class="btn">➕ Añadir tarea personalizada</button>
+                    <button id="resetOferenteChecklist" class="btn">🔄 Reiniciar tareas</button>
+                    <button id="exportOferenteChecklist" class="btn btn-primary">📎 Exportar tareas (txt)</button>
+                </div>
+            </div></div>
+        </div>
+    </div>
+    <footer>⚠️ Herramienta auxiliar. Siempre contrastar con bases oficiales LPN-UAFCE-FM-TB-001-2026.</footer>
+</div>
+
+<script>
+    // ---------- COUNTDOWN ----------
+    function getHondurasTime() {
+        const now = new Date();
+        const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+        return new Date(utc + (3600000 * -6));
+    }
+    function updateCountdown() {
+        const target = new Date(Date.UTC(2026, 3, 27, 16, 0, 0));
+        const now = getHondurasTime();
+        const diff = target - now;
+        if (diff <= 0) { document.getElementById("days").innerText="00"; document.getElementById("hours").innerText="00"; document.getElementById("minutes").innerText="00"; document.getElementById("seconds").innerText="00"; return; }
+        document.getElementById("days").innerText = Math.floor(diff/86400000).toString().padStart(2,'0');
+        document.getElementById("hours").innerText = Math.floor((diff%86400000)/3600000).toString().padStart(2,'0');
+        document.getElementById("minutes").innerText = Math.floor((diff%3600000)/60000).toString().padStart(2,'0');
+        document.getElementById("seconds").innerText = Math.floor((diff%60000)/1000).toString().padStart(2,'0');
+    }
+    setInterval(updateCountdown,1000); updateCountdown();
+
+    // Acordeones
+    document.querySelectorAll('.card-header[data-toggle]').forEach(header => {
+        header.addEventListener('click', function(e) {
+            const target = document.getElementById(this.getAttribute('data-toggle'));
+            if(target) { target.classList.toggle('collapsed'); const icon=this.querySelector('span:last-child'); if(icon) icon.style.transform = target.classList.contains('collapsed')?'rotate(-90deg)':'rotate(0deg)'; }
+        });
+    });
+
+    // Navegación pestañas
+    const tabs = document.querySelectorAll('.nav-tab');
+    const sections = document.querySelectorAll('.section');
+    tabs.forEach(tab => tab.addEventListener('click', () => {
+        const tabId = tab.getAttribute('data-tab');
+        tabs.forEach(t=>t.classList.remove('active')); tab.classList.add('active');
+        sections.forEach(s=>s.classList.remove('active-section'));
+        document.getElementById(tabId)?.classList.add('active-section');
+    }));
+
+    // ---------- CHECKLISTS LEGAL, TÉCNICO, ECONÓMICO ----------
+    const legalItems = [
+        "Fotocopia de la personería jurídica o documento legal de constitución",
+        "Fotocopia del Permiso de Operación vigente",
+        "Fotocopia del Registro Tributario Nacional (RTN) numérico de la empresa",
+        "Nombre del representante legal, fotocopia de su tarjeta de identidad o pasaporte vigente y su RTN numérico",
+        "Carta Poder del Representante legal indicando facultades para suscripción de contrato",
+        "Documentación autenticada que acredite al oferente como distribuidor/representante autorizado del equipo",
+        "Carta reciente del distribuidor autorizado en el país ofreciendo soporte (autenticada)",
+        "Declaración jurada de la organización sin juicios pendientes (autenticada por notario)",
+        "Declaración jurada del representante legal sin antecedentes penales (autenticada)"
+    ];
+    const tecnicoItems = [
+        "Catálogos o insertos originales de equipos (traducidos si aplica)",
+        "Certificación ISO 13485:2016", "Certificación IEC 62304", "Certificación ISO 14971", "Certificación IEC 60601",
+        "Aprobación regulatoria OMS 2025 + FDA/CE/Health Canada/PMDA/TGA (al menos una)",
+        "Tabla de cumplimiento del Anexo 3 (todas las especificaciones marcadas como 'Cumple')",
+        "Plan de mantenimiento preventivo y correctivo", "Listado de repuestos disponibles en el país",
+        "Compromiso de servicio integral crítico (disponibilidad ≥95%, respuesta ≤24h, equipo respaldo)",
+        "Declaración de equipo nuevo, no reacondicionado", "Cronograma de entrega (12 sem), instalación (2 sem), capacitación (1 sem)",
+        "Mínimo 2 referencias de ventas similares", "Certificado de garantía de fábrica (mínimo 3 años)"
+    ];
+    const economicoItems = [
+        "Carta Oferta Económica según Anexo 1 (firmada y sellada)",
+        "Desglose de precios en Excel (versión electrónica)",
+        "Monto total en números y letras, en Lempiras, sin ISV, con dos decimales",
+        "Detalle de precios unitarios por equipo, licencias, instalación, capacitación, garantías"
+    ];
+
+    function renderChecklist(containerId, items, storageKey) {
+        const container = document.getElementById(containerId);
+        if(!container) return;
+        const stored = JSON.parse(localStorage.getItem(storageKey)) || {};
+        container.innerHTML = '';
+        items.forEach((item, idx) => {
+            const div = document.createElement('div'); div.className = 'checklist-item';
+            const chk = document.createElement('input'); chk.type = 'checkbox'; chk.id = `${storageKey}_${idx}`;
+            chk.checked = stored[idx] || false;
+            const label = document.createElement('label'); label.htmlFor = chk.id; label.innerText = item;
+            if(chk.checked) label.classList.add('checked');
+            chk.addEventListener('change', (e) => {
+                const newStored = JSON.parse(localStorage.getItem(storageKey)) || {};
+                newStored[idx] = e.target.checked;
+                localStorage.setItem(storageKey, JSON.stringify(newStored));
+                if(e.target.checked) label.classList.add('checked'); else label.classList.remove('checked');
+            });
+            div.appendChild(chk); div.appendChild(label);
+            container.appendChild(div);
+        });
+    }
+    renderChecklist('checklistLegal', legalItems, 'checklist_legal');
+    renderChecklist('checklistTecnico', tecnicoItems, 'checklist_tecnico');
+    renderChecklist('checklistEconomico', economicoItems, 'checklist_economico');
+    document.getElementById('resetAllChecklists')?.addEventListener('click', () => {
+        localStorage.removeItem('checklist_legal'); localStorage.removeItem('checklist_tecnico'); localStorage.removeItem('checklist_economico');
+        renderChecklist('checklistLegal', legalItems, 'checklist_legal');
+        renderChecklist('checklistTecnico', tecnicoItems, 'checklist_tecnico');
+        renderChecklist('checklistEconomico', economicoItems, 'checklist_economico');
+    });
+    function exportAllChecklists() {
+        let output = "CHECKLISTS - Licitación LPN-UAFCE-FM-TB-001-2026\n\n";
+        const legalStored = JSON.parse(localStorage.getItem('checklist_legal')) || {};
+        output += "📋 LEGAL (Sobre A):\n"; legalItems.forEach((item,idx)=> output += `${legalStored[idx]?"✔️":"❌"} ${item}\n`);
+        output += "\n🔧 TÉCNICO (Sobre B):\n"; const tecStored = JSON.parse(localStorage.getItem('checklist_tecnico')) || {};
+        tecnicoItems.forEach((item,idx)=> output += `${tecStored[idx]?"✔️":"❌"} ${item}\n`);
+        output += "\n💰 ECONÓMICO (Sobre C):\n"; const ecoStored = JSON.parse(localStorage.getItem('checklist_economico')) || {};
+        economicoItems.forEach((item,idx)=> output += `${ecoStored[idx]?"✔️":"❌"} ${item}\n`);
+        const blob = new Blob([output], {type:"text/plain"}); const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob); a.download = "checklists_licitacion.txt"; a.click(); URL.revokeObjectURL(a.href);
+    }
+    document.getElementById('exportChecklistsBtn')?.addEventListener('click', exportAllChecklists);
+
+    // ---------- TABLA COMPARATIVA (genérica, con todas las especificaciones técnicas completas) ----------
+    const defaultSpecRows = [
+        "Peso del generador (kg) - máx 20 kg", "Peso del detector (kg) - máx 5 kg", "Peso total sistema (kg) - máx 30 kg",
+        "Voltaje máximo (kV) - mín 90 kV", "Corriente (mA) a 90 kV - mín 5 mA", "Rango mAs - mín 0.3-100 mAs",
+        "Tamaño detector (cm) - mín 35x43 cm", "Paso de píxel (μm) - máx 150 μm", "Resolución espacial (lp/mm) - mín 3 lp/mm",
+        "DQE (%) - mín 70%", "Autonomía batería (exposiciones) - mín 100", "Tiempo procesamiento CAD (s) - máx 10 s",
+        "Disponibilidad sistema (%) - mín 95%", "Certificación ISO 13485 (Sí/No)", "Certificación IEC 62304 (Sí/No)",
+        "Certificación IEC 60601 (Sí/No)", "Aprobación OMS 2025 (Sí/No)"
+    ];
+    let specRows = [...defaultSpecRows];
+    let equipmentCols = ["Equipo A (ejemplo)", "Equipo B (ejemplo)"];
+    let tableData = {};
+
+    function initTableData() {
+        tableData = {};
+        for(let i=0; i<specRows.length; i++) {
+            tableData[i] = {};
+            for(let j=0; j<equipmentCols.length; j++) {
+                tableData[i][j] = { checked: false, value: '' };
+            }
+        }
+    }
+    function saveTableToLocal() { localStorage.setItem('compTableData', JSON.stringify({ rows: specRows, cols: equipmentCols, data: tableData })); }
+    function loadTableFromLocal() {
+        const saved = localStorage.getItem('compTableData');
+        if(saved) {
+            try {
+                const obj = JSON.parse(saved);
+                specRows = obj.rows || defaultSpecRows;
+                equipmentCols = obj.cols || ["Equipo A (ejemplo)", "Equipo B (ejemplo)"];
+                tableData = obj.data || {};
+                // Asegurar integridad
+                for(let i=0; i<specRows.length; i++) if(!tableData[i]) tableData[i]={};
+                for(let i=0; i<specRows.length; i++) for(let j=0; j<equipmentCols.length; j++) if(!tableData[i][j]) tableData[i][j]={checked:false,value:''};
+            } catch(e) { initTableData(); }
+        } else { initTableData(); }
+        renderComparisonTable();
+    }
+    function renderComparisonTable() {
+        const table = document.getElementById('comparisonTable');
+        if(!table) return;
+        let html = '<thead><tr><th>Especificación</th>';
+        for(let j=0; j<equipmentCols.length; j++) {
+            html += `<th>${escapeHtml(equipmentCols[j])} <button class="btn-icon" onclick="removeColumn(${j})">🗑️</button></th>`;
+        }
+        html += '</tr></thead><tbody>';
+        for(let i=0; i<specRows.length; i++) {
+            html += `<tr><td class="spec-cell">${escapeHtml(specRows[i])} <button class="btn-icon" onclick="removeRow(${i})">❌</button></td>`;
+            for(let j=0; j<equipmentCols.length; j++) {
+                const cell = tableData[i]?.[j] || { checked: false, value: '' };
+                html += `<td style="min-width:140px"><input type="checkbox" data-row="${i}" data-col="${j}" class="comp-check" ${cell.checked ? 'checked' : ''}> 
+                         <input type="text" data-row="${i}" data-col="${j}" class="comp-value" value="${escapeHtml(cell.value)}" placeholder="Valor"></td>`;
+            }
+            html += '</tr>';
+        }
+        html += '<tr style="background:#eef3fa;"><td><strong>Cumplimiento (checkboxes marcados)</strong></td>';
+        for(let j=0; j<equipmentCols.length; j++) {
+            let count=0;
+            for(let i=0; i<specRows.length; i++) if(tableData[i]?.[j]?.checked) count++;
+            html += `<td><strong>${count}/${specRows.length}</strong></td>`;
+        }
+        html += '</tr></tbody>';
+        table.innerHTML = html;
+        attachTableEvents();
+        saveTableToLocal();
+    }
+    function attachTableEvents() {
+        document.querySelectorAll('.comp-check').forEach(cb => {
+            cb.removeEventListener('change', handleCheckChange);
+            cb.addEventListener('change', handleCheckChange);
+        });
+        document.querySelectorAll('.comp-value').forEach(inp => {
+            inp.removeEventListener('change', handleValueChange);
+            inp.addEventListener('change', handleValueChange);
+        });
+    }
+    function handleCheckChange(e) { const row=parseInt(e.target.dataset.row), col=parseInt(e.target.dataset.col); if(!tableData[row]) tableData[row]={}; if(!tableData[row][col]) tableData[row][col]={checked:false,value:''}; tableData[row][col].checked=e.target.checked; saveTableToLocal(); renderComparisonTable(); }
+    function handleValueChange(e) { const row=parseInt(e.target.dataset.row), col=parseInt(e.target.dataset.col); if(!tableData[row]) tableData[row]={}; if(!tableData[row][col]) tableData[row][col]={checked:false,value:''}; tableData[row][col].value=e.target.value; saveTableToLocal(); }
+    window.removeColumn = function(colIdx) { if(equipmentCols.length<=1) { alert("Debe haber al menos una columna"); return; } equipmentCols.splice(colIdx,1); for(let i in tableData) { delete tableData[i][colIdx]; for(let j=colIdx; j<equipmentCols.length; j++) if(tableData[i][j+1]) tableData[i][j]=tableData[i][j+1]; } renderComparisonTable(); };
+    window.removeRow = function(rowIdx) { specRows.splice(rowIdx,1); const newData={}; let newIdx=0; for(let i=0; i<specRows.length+1; i++) { if(i!==rowIdx) { newData[newIdx]=tableData[i]; newIdx++; } } tableData=newData; renderComparisonTable(); };
+    document.getElementById('addColumnBtn')?.addEventListener('click', () => { let name=prompt("Nombre del equipo/marca/modelo:","Nuevo equipo"); if(name){ equipmentCols.push(name); for(let i in tableData) tableData[i][equipmentCols.length-1]={checked:false,value:''}; renderComparisonTable(); } });
+    document.getElementById('addRowBtn')?.addEventListener('click', () => { let newSpec=prompt("Nueva especificación técnica:"); if(newSpec){ specRows.push(newSpec); tableData[specRows.length-1]={}; for(let j=0;j<equipmentCols.length;j++) tableData[specRows.length-1][j]={checked:false,value:''}; renderComparisonTable(); } });
+    document.getElementById('resetCompTableBtn')?.addEventListener('click', () => { specRows = [...defaultSpecRows]; equipmentCols = ["Equipo A (ejemplo)", "Equipo B (ejemplo)"]; initTableData(); renderComparisonTable(); });
+    loadTableFromLocal();
+
+    // ---------- NUEVO CHECKLIST DEL OFERENTE (tareas para ganar) ----------
+    let defaultOferenteTasks = [
+        "📖 Leer y entender completamente las bases de licitación",
+        "📝 Registrar y enviar preguntas por escrito antes del 15-abr-2026, 16:00 h",
+        "📋 Preparar Sobre A con toda la documentación legal (ver checklist Legal)",
+        "🔧 Preparar Sobre B con toda la documentación técnica (ver checklist Técnico)",
+        "💰 Preparar Sobre C con la oferta económica y desglose",
+        "🧮 Calcular el presupuesto total y la garantía de mantenimiento de oferta (2%)",
+        "🏦 Solicitar garantía de mantenimiento de oferta a banco/aseguradora (vigencia 150 días)",
+        "📦 Revisar que los equipos sean nuevos y cumplan todas las especificaciones técnicas",
+        "📅 Elaborar cronograma de entrega (12 semanas), instalación (2 sem) y capacitación (1 sem)",
+        "📎 Armar la caja con sobres A, B, C (original + copia + PDF) y rotular correctamente",
+        "🚚 Entregar físicamente en UAFCE antes del 27-abr-2026, 10:00 a.m.",
+        "✅ Verificar que no haya errores aritméticos en la oferta económica",
+        "🛡️ Asegurar que se incluyan todas las certificaciones exigidas (ISO, IEC, OMS)",
+        "📞 Confirmar con el fabricante la disponibilidad de repuestos y soporte local",
+        "📄 Adjuntar al menos 2 referencias de ventas similares",
+        "🧾 Revisar que la carta oferta esté firmada y sellada"
+    ];
+    let oferenteTasks = [...defaultOferenteTasks];
+    function renderOferenteChecklist() {
+        const container = document.getElementById('checklistOferenteContainer');
+        if(!container) return;
+        const storedTasks = localStorage.getItem('oferente_tasks');
+        if(storedTasks) {
+            try {
+                oferenteTasks = JSON.parse(storedTasks);
+            } catch(e) {}
+        }
+        const storedStatus = JSON.parse(localStorage.getItem('oferente_checklist_status')) || {};
+        container.innerHTML = '';
+        oferenteTasks.forEach((task, idx) => {
+            const div = document.createElement('div'); div.className = 'checklist-item';
+            const chk = document.createElement('input'); chk.type = 'checkbox'; chk.id = `task_${idx}`;
+            chk.checked = storedStatus[idx] || false;
+            const label = document.createElement('label'); label.htmlFor = chk.id; label.innerText = task;
+            if(chk.checked) label.classList.add('checked');
+            chk.addEventListener('change', (e) => {
+                const newStatus = JSON.parse(localStorage.getItem('oferente_checklist_status')) || {};
+                newStatus[idx] = e.target.checked;
+                localStorage.setItem('oferente_checklist_status', JSON.stringify(newStatus));
+                if(e.target.checked) label.classList.add('checked'); else label.classList.remove('checked');
+            });
+            div.appendChild(chk); div.appendChild(label);
+            // Botón eliminar tarea (opcional)
+            const delBtn = document.createElement('button'); delBtn.innerText = '🗑️'; delBtn.className = 'btn-icon'; delBtn.style.marginLeft='auto';
+            delBtn.onclick = () => { oferenteTasks.splice(idx,1); localStorage.setItem('oferente_tasks', JSON.stringify(oferenteTasks)); renderOferenteChecklist(); };
+            div.appendChild(delBtn);
+            container.appendChild(div);
+        });
+    }
+    function addCustomTask() {
+        const newTask = prompt("Escriba la nueva tarea/acción para ganar la licitación:");
+        if(newTask && newTask.trim()) {
+            oferenteTasks.push(newTask.trim());
+            localStorage.setItem('oferente_tasks', JSON.stringify(oferenteTasks));
+            renderOferenteChecklist();
+        }
+    }
+    function resetOferenteChecklist() {
+        oferenteTasks = [...defaultOferenteTasks];
+        localStorage.setItem('oferente_tasks', JSON.stringify(oferenteTasks));
+        localStorage.removeItem('oferente_checklist_status');
+        renderOferenteChecklist();
+    }
+    function exportOferenteChecklist() {
+        const storedStatus = JSON.parse(localStorage.getItem('oferente_checklist_status')) || {};
+        let output = "CHECKLIST DEL OFERENTE - TAREAS PARA GANAR LA LICITACIÓN\n\n";
+        oferenteTasks.forEach((task, idx) => {
+            output += `${storedStatus[idx] ? "✔️" : "❌"} ${task}\n`;
+        });
+        const blob = new Blob([output], {type:"text/plain"}); const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob); a.download = "checklist_oferente.txt"; a.click(); URL.revokeObjectURL(a.href);
+    }
+    document.getElementById('addTaskBtn')?.addEventListener('click', addCustomTask);
+    document.getElementById('resetOferenteChecklist')?.addEventListener('click', resetOferenteChecklist);
+    document.getElementById('exportOferenteChecklist')?.addEventListener('click', exportOferenteChecklist);
+    renderOferenteChecklist();
+
+    // Calculadora garantía
+    document.getElementById('calculateBtn')?.addEventListener('click', () => {
+        let budget = parseFloat(document.getElementById('budgetInput').value);
+        if(isNaN(budget)||budget<=0) { document.getElementById('garantiaResult').innerHTML='⚠️ Ingrese un monto válido en Lempiras.'; return; }
+        let guarantee = budget * 0.02;
+        document.getElementById('garantiaResult').innerHTML = `💼 Garantía de mantenimiento de oferta (2%) = <strong>L ${guarantee.toLocaleString('es-HN',{minimumFractionDigits:2})}</strong><br>Vigencia: 150 días calendario.`;
+    });
+    function escapeHtml(str) { return String(str).replace(/[&<>]/g, function(m){if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+</script>
+</body>
+</html>
